@@ -12,11 +12,33 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteTitle = "Sertan Erdogan | Full-Stack Web Developer";
+const siteDescription =
+  "Personal portfolio of Sertan Erdogan, a Full-Stack Web Developer specializing in React, TypeScript, Next.js, and Node.js.";
+
 export const metadata: Metadata = {
-  title: "Sertan Erdogan | Full-Stack Web Developer",
-  description: "Personal portfolio of Sertan Erdogan, a Full-Stack Web Developer specializing in React, TypeScript, Next.js, and Node.js.",
+  // Base for all relative URLs below (e.g. the preview image).
+  metadataBase: new URL("https://sertanerdogan.me"),
+  title: siteTitle,
+  description: siteDescription,
   icons: {
-    icon: "/favicon.png", // <-- Add this line
+    icon: "/favicon.png",
+  },
+  // Link preview on LinkedIn, Slack, WhatsApp, etc.
+  // The image comes from app/opengraph-image.tsx (Next.js adds it automatically).
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Sertan Erdogan",
+    title: siteTitle,
+    description: siteDescription,
+    locale: "en_US",
+  },
+  // Large preview card on X/Twitter (uses the same Open Graph image).
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
   },
 };
 

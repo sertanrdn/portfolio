@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActiveSection } from "../hooks/useActiveSection";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { Menu, Moon, Sun } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import DrawerMenu from "./DrawerMenu";
@@ -18,22 +18,22 @@ export default function Navbar() {
     // hamburger menu states
     const [menuOpen, setMenuOpen] = useState(false);
     const toggleMenu = () => setMenuOpen(prev => !prev);
-    const closeMenu = () => setMenuOpen(false);
+    // useCallback keeps the same function between renders, so the
+    // DrawerMenu's keyboard listener isn't re-added on every render.
+    const closeMenu = useCallback(() => setMenuOpen(false), []);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+    const wasMenuOpenRef = useRef(false);
 
     const { toggle: toggleTheme } = useTheme();
 
-    // Close menu on escape
+    // When the menu closes, give focus back to the hamburger button so
+    // keyboard users continue from where they were.
+    // (Escape and the focus trap are handled inside DrawerMenu.)
     useEffect(() => {
-        if (!menuOpen) return;
-      
-        const onKeyDown = (e: KeyboardEvent) => {
-          if (e.key === "Escape") {
-            setMenuOpen(false);
-          }
-        };
-      
-        window.addEventListener("keydown", onKeyDown);
-        return () => window.removeEventListener("keydown", onKeyDown);
+        if (wasMenuOpenRef.current && !menuOpen) {
+            menuButtonRef.current?.focus({ preventScroll: true });
+        }
+        wasMenuOpenRef.current = menuOpen;
     }, [menuOpen]);
 
     // Block scrolling when menu is open
@@ -93,8 +93,11 @@ export default function Navbar() {
                         </button>
                         {/* Hamburger Menu */}
                         <button
+                            ref={menuButtonRef}
                             type="button"
                             aria-label="Toggle menu"
+                            aria-expanded={menuOpen}
+                            aria-controls="mobile-menu"
                             onClick={toggleMenu}
                             className="rounded-md border border-border p-2 text-text hover:bg-border/40 md:hidden transition cursor-pointer"
                         >

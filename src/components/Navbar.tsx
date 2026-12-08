@@ -20,7 +20,7 @@ export default function Navbar() {
     const toggleMenu = () => setMenuOpen(prev => !prev);
     const closeMenu = () => setMenuOpen(false);
 
-    const { theme, toggle: toggleTheme } = useTheme();
+    const { toggle: toggleTheme } = useTheme();
 
     // Close menu on escape
     useEffect(() => {
@@ -87,7 +87,9 @@ export default function Navbar() {
                             onClick={toggleTheme}
                             className="rounded-md border border-border p-2 text-text hover:bg-border/40 transition cursor-pointer"
                         >
-                            {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+                            {/* Both icons are rendered; CSS shows the right one for the current theme */}
+                            <Moon size={18} className="dark:hidden" />
+                            <Sun size={18} className="hidden dark:block" />
                         </button>
                         {/* Hamburger Menu */}
                         <button

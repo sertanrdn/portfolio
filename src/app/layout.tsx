@@ -20,14 +20,35 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs in the browser before the page is painted, so dark-mode visitors never
+// see a flash of the light theme. Uses the saved choice, otherwise the OS setting.
+const themeScript = `
+(() => {
+  try {
+    let theme = localStorage.getItem("theme");
+    if (theme !== "light" && theme !== "dark") {
+      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  } catch {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
+    // suppressHydrationWarning: the theme script changes <html>'s class, and
+    // browser extensions (e.g. Grammarly) add attributes to <body>. It only
+    // ignores attribute differences on these two tags, not on their children.
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-bg text-text transition-colors duration-300`}
       >
         {children}

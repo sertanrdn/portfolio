@@ -1,11 +1,6 @@
 export default function About() {
     return (
         <section id="about" className="relative scroll-mt-20 py-10 md:py-20">
-            {/* Subtle background layer */}
-            <div
-                aria-hidden="true"
-                className="absolute inset-0 -z-10"
-            />
             <div className="mx-auto max-w-6xl px-6">
                 {/* Section label */}
                 <p className="mb-4 text-sm font-bold tracking-widest text-accent text-center">

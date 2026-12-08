@@ -9,14 +9,6 @@ export const fadeUp = (delay = 0): Variants => ({
     },
 });
 
-export const hoverLift = {
-    whileHover: { y: -6 },
-};
-  
-export const tapScale = {
-    whileTap: { scale: 0.97 },
-};
-
 export const skillsContainer: Variants = {
     hidden: {},
     show: {

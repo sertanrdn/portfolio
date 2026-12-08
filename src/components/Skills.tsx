@@ -67,7 +67,7 @@ export default function Skills() {
                                                 aria-hidden="true"
                                                 width={16}
                                                 height={16}
-                                                className={`shrink-0 transition-transform duration-200 
+                                                className={`h-4 w-4 shrink-0 object-contain transition-transform duration-200
                                                     ${blackIcons.includes(skill) ? 'dark:invert' : ''}
                                                     group-hover:scale-110
                                                 `}

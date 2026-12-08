@@ -19,7 +19,7 @@ export default function DrawerMenu({ open, onClose, items, activeId }: DrawerMen
         >
             {/* Backdrop */}
             <div 
-                className={`absolute inset-0 bg-background/95 backdrop-blur-sm
+                className={`absolute inset-0 bg-bg/60 backdrop-blur-sm
                     transition-opacity duration-800
                     ${open ? "opacity-100" : "opacity-0"}
                 `}

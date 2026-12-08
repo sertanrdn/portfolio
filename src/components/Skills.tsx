@@ -56,7 +56,7 @@ export default function Skills() {
                                         variants={skillsPill}
                                         key={skill}
                                         className="group flex items-center gap-2 rounded-full border border-border 
-                                            px-3 py-1 text-sm text-foreground transition-all duration-200
+                                            px-3 py-1 text-sm text-text transition-all duration-200
                                             hover:-translate-y-0.5 hover:shadow-md hover:shadow-accent/10
                                         "
                                     >

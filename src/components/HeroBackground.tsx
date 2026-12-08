@@ -19,7 +19,7 @@ export default function HeroBackground() {
                 transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
                 className="
                   absolute top-1/2 right-50 w-150 h-150
-                  rounded-full bg-purple-500/20 blur-3xl
+                  rounded-full bg-accent/20 blur-3xl
                 "
             />
         </div>

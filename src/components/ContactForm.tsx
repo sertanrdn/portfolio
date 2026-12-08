@@ -5,11 +5,16 @@ import { sendContactEmail } from "../actions/contact";
 
 type FormStatus = "idle" | "loading" | "success" | "error";
 
+// Shown when the request never reaches the server (e.g. no internet).
+const NETWORK_ERROR_MESSAGE =
+    "We couldn’t send your message. Please check your internet connection and try again in a moment.";
+
 export default function ContactForm() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [message, setMessage] = useState("");
     const [status, setStatus] = useState<FormStatus>("idle");
+    const [errorMessage, setErrorMessage] = useState("");
     const resetTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
     const isLoading = status === "loading";
@@ -22,36 +27,42 @@ export default function ContactForm() {
         }
     }, []);
 
+    // Hide the success/error message again after 5 seconds.
+    function scheduleReset() {
+        if (resetTimeoutRef.current) {
+            clearTimeout(resetTimeoutRef.current);
+        }
+        resetTimeoutRef.current = setTimeout(() => {
+            setStatus("idle");
+        }, 5000);
+    }
+
+    function showError(text: string) {
+        setErrorMessage(text);
+        setStatus("error");
+        scheduleReset();
+    }
+
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
         setStatus("loading");
 
-        const result = await sendContactEmail({ name, email, message });
+        try {
+            const result = await sendContactEmail({ name, email, message });
 
-        if (result.success) {
-            setStatus("success");
-            setName("");
-            setEmail("");
-            setMessage("");
-
-            if (resetTimeoutRef.current) {
-                clearTimeout(resetTimeoutRef.current);
+            if (result.success) {
+                setStatus("success");
+                setName("");
+                setEmail("");
+                setMessage("");
+                scheduleReset();
+            } else {
+                // The server explains what went wrong (e.g. "Invalid email").
+                showError(result.error);
             }
-
-            // clear the message after 5 sec.
-            resetTimeoutRef.current = setTimeout(() => {
-                setStatus("idle");
-            }, 5000);
-        } else {
-            setStatus("error");
-
-            if (resetTimeoutRef.current) {
-                clearTimeout(resetTimeoutRef.current);
-            }
-            // clear the error status after 5 sec.
-            resetTimeoutRef.current = setTimeout(() => {
-                setStatus("idle");
-            }, 5000);
+        } catch {
+            // The request itself failed, so the server never answered.
+            showError(NETWORK_ERROR_MESSAGE);
         }
     }
 
@@ -139,8 +150,7 @@ export default function ContactForm() {
                     role="alert"
                     aria-live="assertive"
                 >
-                    We couldn’t send your message.
-                    Please check your internet connection and try again in a moment.
+                    {errorMessage}
                 </p>
             )}
             <div className="flex justify-center pt-4">

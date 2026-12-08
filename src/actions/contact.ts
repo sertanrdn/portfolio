@@ -13,11 +13,16 @@ function escapeHtml(input: string) {
         .replace(/'/g, "&#039;");
 }
 
+// Shown when sending fails on our side. Technical details stay in the server log.
+const GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again later.";
+
+type ContactResult = { success: true } | { success: false; error: string };
+
 export async function sendContactEmail(formData: {
     name: string;
     email: string;
     message: string;
-}) {
+}): Promise<ContactResult> {
     try {
         const name = formData.name.trim();
         const email = formData.email.trim();
@@ -27,8 +32,12 @@ export async function sendContactEmail(formData: {
             return { success: false, error: "Name or email or message should not be empty" };
         }
 
-        if (name.length > 100 || message.length > 2000) {
-            return { success: false, error: "Message should be more than 100 and less than 2000 characters" };
+        if (name.length > 100) {
+            return { success: false, error: "Name must be 100 characters or fewer" };
+        }
+
+        if (message.length > 2000) {
+            return { success: false, error: "Message must be 2000 characters or fewer" };
         }
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,7 +49,8 @@ export async function sendContactEmail(formData: {
             return { success: false, error: "Invalid email" };
         }
 
-        await resend.emails.send({
+        // Resend does not throw on failure: it returns an `error` object instead.
+        const { error } = await resend.emails.send({
             from: `Portfolio Contact <${process.env.RESEND_FROM_EMAIL}>`,
             to: process.env.CONTACT_RECEIVER_EMAIL!,
             subject: `Portfolio Contact — ${name.replace(/[\r\n]/g, "")}`,
@@ -62,10 +72,15 @@ export async function sendContactEmail(formData: {
             `,
         });
 
+        if (error) {
+            console.error("Resend error:", error.name, error.message);
+            return { success: false, error: GENERIC_ERROR_MESSAGE };
+        }
+
         return { success: true };
     } catch (error: unknown) {
         const errorMessage = error instanceof Error ? error.message : "Unknown error";
         console.error("Contact email error:", errorMessage);
-        return { success: false };
+        return { success: false, error: GENERIC_ERROR_MESSAGE };
     }
 }

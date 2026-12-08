@@ -13,6 +13,7 @@ export default function ContactForm() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [message, setMessage] = useState("");
+    const [website, setWebsite] = useState(""); // honeypot, see below
     const [status, setStatus] = useState<FormStatus>("idle");
     const [errorMessage, setErrorMessage] = useState("");
     const resetTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -48,13 +49,14 @@ export default function ContactForm() {
         setStatus("loading");
 
         try {
-            const result = await sendContactEmail({ name, email, message });
+            const result = await sendContactEmail({ name, email, message, website });
 
             if (result.success) {
                 setStatus("success");
                 setName("");
                 setEmail("");
                 setMessage("");
+                setWebsite("");
                 scheduleReset();
             } else {
                 // The server explains what went wrong (e.g. "Invalid email").
@@ -68,6 +70,21 @@ export default function ContactForm() {
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Honeypot: moved off-screen and skipped by keyboard and screen
+                readers, so real visitors never fill it in. Spam bots usually
+                fill in every field, which lets the server ignore them. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="website">Website</label>
+                <input
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    id="website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                />
+            </div>
             <div className="flex flex-col gap-2">
                 <label
                     htmlFor="name"

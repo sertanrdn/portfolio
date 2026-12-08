@@ -22,8 +22,17 @@ export async function sendContactEmail(formData: {
     name: string;
     email: string;
     message: string;
+    // Honeypot: a field hidden from people. Only bots fill it in.
+    website?: string;
 }): Promise<ContactResult> {
     try {
+        // Pretend it worked so the bot doesn't learn it was caught,
+        // but don't send any email.
+        if (formData.website) {
+            console.warn("Contact form: honeypot filled in, message ignored");
+            return { success: true };
+        }
+
         const name = formData.name.trim();
         const email = formData.email.trim();
         const message = formData.message.trim();

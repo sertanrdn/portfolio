@@ -9,9 +9,23 @@ import Footer from "../components/Footer";
 export default function Home() {
   return (
     <>
+      {/* Skip link: hidden until focused with Tab, lets keyboard users jump past the navbar */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50
+          focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium
+          focus:text-text focus:shadow-md focus:outline-none focus:ring-2 focus:ring-accent"
+      >
+        Skip to content
+      </a>
       {/* Navbar */}
       <Navbar />
-      <main className="pt-20 min-h-screen space-y-32">
+      {/* tabIndex={-1} lets the skip link move focus here; pb-32 keeps the old gap above the footer */}
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="pt-20 pb-32 min-h-screen space-y-32 focus:outline-none"
+      >
         {/* Intro */}
         <Intro />
         {/* About */}
@@ -22,9 +36,9 @@ export default function Home() {
         <Skills />
         {/* Contact */}
         <Contact />
-        {/* Footer */}
-        <Footer />
       </main>
+      {/* Footer */}
+      <Footer />
     </>
   );
 }

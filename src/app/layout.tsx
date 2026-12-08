@@ -12,13 +12,49 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteTitle = "Sertan Erdogan | Full-Stack Web Developer";
+const siteDescription =
+  "Personal portfolio of Sertan Erdogan, a Full-Stack Web Developer specializing in React, TypeScript, Next.js, and Node.js.";
+
 export const metadata: Metadata = {
-  title: "Sertan Erdogan | Full-Stack Web Developer",
-  description: "Personal portfolio of Sertan Erdogan, a Full-Stack Web Developer specializing in React, TypeScript, Next.js, and Node.js.",
+  // Base for all relative URLs below (e.g. the preview image).
+  metadataBase: new URL("https://sertanerdogan.me"),
+  title: siteTitle,
+  description: siteDescription,
   icons: {
-    icon: "/favicon.png", // <-- Add this line
+    icon: "/favicon.png",
+  },
+  // Link preview on LinkedIn, Slack, WhatsApp, etc.
+  // The image comes from app/opengraph-image.tsx (Next.js adds it automatically).
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Sertan Erdogan",
+    title: siteTitle,
+    description: siteDescription,
+    locale: "en_US",
+  },
+  // Large preview card on X/Twitter (uses the same Open Graph image).
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
   },
 };
+
+// Runs in the browser before the page is painted, so dark-mode visitors never
+// see a flash of the light theme. Uses the saved choice, otherwise the OS setting.
+const themeScript = `
+(() => {
+  try {
+    let theme = localStorage.getItem("theme");
+    if (theme !== "light" && theme !== "dark") {
+      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  } catch {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -26,8 +62,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
+    // suppressHydrationWarning: the theme script changes <html>'s class, and
+    // browser extensions (e.g. Grammarly) add attributes to <body>. It only
+    // ignores attribute differences on these two tags, not on their children.
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-bg text-text transition-colors duration-300`}
       >
         {children}

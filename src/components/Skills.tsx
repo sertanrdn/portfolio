@@ -56,7 +56,7 @@ export default function Skills() {
                                         variants={skillsPill}
                                         key={skill}
                                         className="group flex items-center gap-2 rounded-full border border-border 
-                                            px-3 py-1 text-sm text-foreground transition-all duration-200
+                                            px-3 py-1 text-sm text-text transition-all duration-200
                                             hover:-translate-y-0.5 hover:shadow-md hover:shadow-accent/10
                                         "
                                     >
@@ -67,7 +67,7 @@ export default function Skills() {
                                                 aria-hidden="true"
                                                 width={16}
                                                 height={16}
-                                                className={`shrink-0 transition-transform duration-200 
+                                                className={`h-4 w-4 shrink-0 object-contain transition-transform duration-200
                                                     ${blackIcons.includes(skill) ? 'dark:invert' : ''}
                                                     group-hover:scale-110
                                                 `}

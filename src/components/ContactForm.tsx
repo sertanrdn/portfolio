@@ -5,11 +5,17 @@ import { sendContactEmail } from "../actions/contact";
 
 type FormStatus = "idle" | "loading" | "success" | "error";
 
+// Shown when the request never reaches the server (e.g. no internet).
+const NETWORK_ERROR_MESSAGE =
+    "We couldn’t send your message. Please check your internet connection and try again in a moment.";
+
 export default function ContactForm() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [message, setMessage] = useState("");
+    const [website, setWebsite] = useState(""); // honeypot, see below
     const [status, setStatus] = useState<FormStatus>("idle");
+    const [errorMessage, setErrorMessage] = useState("");
     const resetTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
     const isLoading = status === "loading";
@@ -22,41 +28,63 @@ export default function ContactForm() {
         }
     }, []);
 
+    // Hide the success/error message again after 5 seconds.
+    function scheduleReset() {
+        if (resetTimeoutRef.current) {
+            clearTimeout(resetTimeoutRef.current);
+        }
+        resetTimeoutRef.current = setTimeout(() => {
+            setStatus("idle");
+        }, 5000);
+    }
+
+    function showError(text: string) {
+        setErrorMessage(text);
+        setStatus("error");
+        scheduleReset();
+    }
+
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
         setStatus("loading");
 
-        const result = await sendContactEmail({ name, email, message });
+        try {
+            const result = await sendContactEmail({ name, email, message, website });
 
-        if (result.success) {
-            setStatus("success");
-            setName("");
-            setEmail("");
-            setMessage("");
-
-            if (resetTimeoutRef.current) {
-                clearTimeout(resetTimeoutRef.current);
+            if (result.success) {
+                setStatus("success");
+                setName("");
+                setEmail("");
+                setMessage("");
+                setWebsite("");
+                scheduleReset();
+            } else {
+                // The server explains what went wrong (e.g. "Invalid email").
+                showError(result.error);
             }
-
-            // clear the message after 5 sec.
-            resetTimeoutRef.current = setTimeout(() => {
-                setStatus("idle");
-            }, 5000);
-        } else {
-            setStatus("error");
-
-            if (resetTimeoutRef.current) {
-                clearTimeout(resetTimeoutRef.current);
-            }
-            // clear the error status after 5 sec.
-            resetTimeoutRef.current = setTimeout(() => {
-                setStatus("idle");
-            }, 5000);
+        } catch {
+            // The request itself failed, so the server never answered.
+            showError(NETWORK_ERROR_MESSAGE);
         }
     }
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Honeypot: moved off-screen and skipped by keyboard and screen
+                readers, so real visitors never fill it in. Spam bots usually
+                fill in every field, which lets the server ignore them. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="website">Website</label>
+                <input
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    id="website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                />
+            </div>
             <div className="flex flex-col gap-2">
                 <label
                     htmlFor="name"
@@ -74,6 +102,7 @@ export default function ContactForm() {
                     className="rounded-lg border border-border bg-surface px-4 py-2 text-sm
                         text-text placeholder:text-muted
                         focus:outline-none focus:border-accent
+                        focus-visible:ring-2 focus-visible:ring-accent/40
                         disabled:opacity-50 disabled:cursor-not-allowed
                     "
                     required
@@ -96,6 +125,7 @@ export default function ContactForm() {
                     className="rounded-lg border border-border bg-surface px-4 py-2 text-sm
                         text-text placeholder:text-muted
                         focus:outline-none focus:border-accent
+                        focus-visible:ring-2 focus-visible:ring-accent/40
                         disabled:opacity-50 disabled:cursor-not-allowed
                     "
                     required
@@ -118,6 +148,7 @@ export default function ContactForm() {
                     className="resize-none rounded-lg border border-border bg-surface px-4 py-2 text-sm
                         text-text placeholder:text-muted
                         focus:outline-none focus:border-accent
+                        focus-visible:ring-2 focus-visible:ring-accent/40
                         disabled:opacity-50 disabled:cursor-not-allowed
                     "
                     required
@@ -139,8 +170,7 @@ export default function ContactForm() {
                     role="alert"
                     aria-live="assertive"
                 >
-                    We couldn’t send your message.
-                    Please check your internet connection and try again in a moment.
+                    {errorMessage}
                 </p>
             )}
             <div className="flex justify-center pt-4">
@@ -151,6 +181,8 @@ export default function ContactForm() {
                         justify-center rounded-lg border px-6 py-3 text-sm 
                         font-medium transition hover:shadow-md cursor-pointer
                         disabled:opacity-50 disabled:cursor-not-allowed
+                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent
+                        focus-visible:ring-offset-2 focus-visible:ring-offset-bg
                     "
                 >
                     {status === "loading" ? "Sending..." : "Send Message"}

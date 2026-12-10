@@ -16,6 +16,11 @@ export const skillIcons: Record<string, string> = {
     Postman: "/icons/postman.svg",
     CodePen: "/icons/codepen.svg",
     Netlify: "/icons/netlify.svg",
-    Heroku: "/icons/heroku.svg",
+    Render: "/icons/render.svg",
     Zod: "/icons/zod.svg",
+    Python: "/icons/python.svg",
+    Streamlit: "/icons/streamlit.svg",
+    Drizzle: "/icons/drizzle.svg",
+    pytest: "/icons/pytest.svg",
+    "Claude Code": "/icons/claude-code.svg",
 }

@@ -13,8 +13,7 @@ export default function Footer() {
                             Sertan Erdogan
                         </p>
                         <p className="mt-1 max-w-xs text-sm text-muted leading-relaxed">
-                            Full-stack web developer focused on clarity, usability,
-                            and sustainable solutions.
+                            Full-stack developer who builds tools people enjoy using.
                         </p>
                     </div>
                     <ul className="space-y-3">

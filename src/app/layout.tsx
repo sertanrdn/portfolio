@@ -12,9 +12,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteTitle = "Sertan Erdogan | Full-Stack Web Developer";
+const siteTitle = "Sertan Erdogan | Full-Stack Developer";
 const siteDescription =
-  "Personal portfolio of Sertan Erdogan, a Full-Stack Web Developer specializing in React, TypeScript, Next.js, and Node.js.";
+  "Sertan Erdogan, a biomedical engineer turned full-stack developer. I build web apps with TypeScript, React, Next.js and Python.";
 
 export const metadata: Metadata = {
   // Base for all relative URLs below (e.g. the preview image).

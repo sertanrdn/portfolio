@@ -26,8 +26,8 @@ export default function Intro() {
                             <Image
                                 src="/profile.jpeg"
                                 alt={introData.name}
-                                width={1120}
-                                height={1600}
+                                width={800}
+                                height={800}
                                 className="w-full h-full object-cover rounded-full"
                                 priority
                             />

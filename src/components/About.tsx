@@ -19,31 +19,33 @@ export default function About() {
                         "
                     >
                         <p>
-                            I’m a full-stack web developer based in the Netherlands who enjoys 
-                            turning real-world problems into practical, working solutions using 
-                            modern web technologies. I value simplicity, sustainability, and clarity 
-                            in the things I build, and I care deeply about creating experiences that 
-                            feel intuitive and thoughtful for users.
+                            I studied Biomedical Engineering, and before I wrote code, I spent
+                            five years teaching doctors and nurses how to use ophthalmic
+                            diagnostic devices. I worked between the clinicians and the technical
+                            teams. I explained the technology to one side and passed the feedback
+                            to the other.
                         </p>
                         <p>
-                            My main focus is on building web applications with a strong emphasis
-                            on user experience, maintainable code, and clear structure. I enjoy
-                            keeping up with evolving trends in web development, not just to
-                            follow them, but to understand when and why they make sense to use.
+                            Over time, I realised I didn’t only want to explain the tools. I wanted
+                            to build them. After I moved to the Netherlands, I joined HackYourFuture,
+                            where I learned full-stack development by building things, from weekly
+                            projects to a team graduation project.
                         </p>
                     </div>
                     {/* Column 2 */}
                     <div className="space-y-6 max-w-prose text-base leading-relaxed text-muted md:text-lg">
                         <p>
-                            Outside of coding, I enjoy outdoor hiking, solving Sudoku puzzles,
-                            cinema, and exploring geography. These interests help me stay
-                            curious and influence how I approach problem-solving and
-                            storytelling in my work.
+                            Since then, I’ve kept building as a volunteer developer at Viable
+                            Community, where I worked with a team on a real product. I also
+                            completed the IncLUsion program at Leiden University, where I studied
+                            machine learning and AI, and I built my own Python project while
+                            learning the language. Next, I’d like to join a team as a junior
+                            developer and keep building products that people enjoy using.
                         </p>
                         <p>
-                            I’m also interested in expanding my skill set by exploring Python 
-                            and AI-driven solutions, while continuing to sharpen my current 
-                            tech stack by learning new frameworks and libraries.
+                            Besides coding, I hike, solve puzzles, watch independent films and get
+                            lost in maps of places I haven’t visited (or that don’t exist). I’m
+                            also learning Dutch.
                         </p>
                         <div className="pt-4 flex justify-center md:justify-start">
                             <a

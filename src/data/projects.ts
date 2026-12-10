@@ -6,13 +6,14 @@ export type Project = {
     tech: string[];
     liveUrl: string;
     repoUrl: string;
+    note?: string;
 }
 
 export const projectsData: Project[] = [
     {
         id: "viable-volunteer-dashboard",
         title: "Viable Volunteer Dashboard",
-        description: "A production-grade volunteer management dashboard enabling community volunteers to manage projects, events, resources through a secure web interface.",
+        description: "Volunteer project for a non-profit that preserves and regenerates nature. I built the Resources page (permissions, debounced search, filtering, pagination), a search bar and a notification system, matching the UX/UI team's Figma designs.",
         image: "/projects/viable-dashboard.png",
         tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Drizzle", "PostgreSQL", "Cypress"],
         liveUrl: "https://dashboard.viable.community/dashboard",
@@ -21,19 +22,20 @@ export const projectsData: Project[] = [
     {
         id: "elva-travel-planner",
         title: "ELVA Trip Planner",
-        description: "A trip planning tool that helps travelers organize trips with daily activities including locations, pricing, ratings, notes, and photos. Users can duplicate and customize trips, making planning easier without switching between multiple apps.",
+        description: "HYF graduation project. Travellers build trips from days and activities with photos, ratings and prices, and copy other travellers' trips to customise them. I built sign-up with email verification and password reset, trip creation and bookmarks.",
         image: "/projects/elva.png",
         tech: ["React", "Tailwind CSS", "MongoDB", "Node.js", "Express.js", "Zod"],
-        liveUrl: "https://c51c.hyf.dev/",
-        repoUrl: "https://github.com/HackYourFutureProjects/c51-final-project-group-C"
+        liveUrl: "https://elva-trip-planner.onrender.com/",
+        repoUrl: "https://github.com/HackYourFutureProjects/c51-final-project-group-C",
+        note: "Hosted on a free server: the first load may take up to a minute."
     },
     {
-        id: "portfolio",
-        title: "Personal Portfolio",
-        description: "A modern, responsive portfolio website built to showcase projects and skills with clean UI and smooth interactions.",
-        image: "/projects/portfolio.png",
-        tech: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
-        liveUrl: "https://sertanerdogan.me",
-        repoUrl: "https://github.com/sertanrdn/portfolio"
+        id: "developer-portfolio-analyzer",
+        title: "Developer Portfolio Analyzer",
+        description: "Personal project to apply my Python skills to a real API. It analyzes public GitHub profiles: repositories, languages, project activity and how well projects are documented. Handles pagination, rate limits and errors, with 44 mocked pytest tests.",
+        image: "/projects/portfolio-analyzer.png",
+        tech: ["Python", "Streamlit", "GitHub REST API", "pytest"],
+        liveUrl: "https://developer-portfolio-analyzer.streamlit.app/",
+        repoUrl: "https://github.com/sertanrdn/developer-portfolio-analyzer"
     }
 ];

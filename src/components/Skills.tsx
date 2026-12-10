@@ -11,7 +11,9 @@ export default function Skills() {
         "Next.js",
         "Express.js",
         "GitHub",
-        "CodePen"
+        "CodePen",
+        "Drizzle",
+        "Render"
     ];
 
     return (

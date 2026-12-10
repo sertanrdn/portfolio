@@ -91,6 +91,11 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                         GitHub Repo
                     </a>
                 </div>
+                {project.note && (
+                    <p className="mt-3 text-center text-xs text-muted">
+                        {project.note}
+                    </p>
+                )}
             </div>
         </article>
     );

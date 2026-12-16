@@ -44,6 +44,24 @@
   --color-accent-deco: #2dd4bf;
 }
 
+/*
+  Fonts: classes font-sans (Inter), font-heading (Space Grotesk), font-mono (Geist Mono).
+  The --font-inter etc. variables come from next/font and are set on <html> in layout.tsx.
+*/
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -51,7 +69,7 @@ html {
 body {
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 

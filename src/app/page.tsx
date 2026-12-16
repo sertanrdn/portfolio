@@ -20,11 +20,12 @@ export default function Home() {
       </a>
       {/* Navbar */}
       <Navbar />
-      {/* tabIndex={-1} lets the skip link move focus here; pb-32 keeps the old gap above the footer */}
+      {/* tabIndex={-1} lets the skip link move focus here; pb-32 keeps the old gap above the footer.
+          No top padding: the hero starts at the top, behind the transparent navbar. */}
       <main
         id="main-content"
         tabIndex={-1}
-        className="pt-20 pb-32 min-h-screen space-y-32 focus:outline-none"
+        className="pb-32 min-h-screen space-y-32 focus:outline-none"
       >
         {/* Intro */}
         <Intro />

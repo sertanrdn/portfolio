@@ -26,6 +26,17 @@ export default function Navbar() {
 
     const { toggle: toggleTheme } = useTheme();
 
+    // true after scrolling a little. React only re-renders when the value
+    // changes (at 8px), not on every scroll event.
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const updateScrolled = () => setScrolled(window.scrollY > 8);
+        updateScrolled(); // e.g. after a reload halfway down the page
+        window.addEventListener("scroll", updateScrolled, { passive: true });
+        return () => window.removeEventListener("scroll", updateScrolled);
+    }, []);
+
     // When the menu closes, give focus back to the hamburger button so
     // keyboard users continue from where they were.
     // (Escape and the focus trap are handled inside DrawerMenu.)
@@ -51,7 +62,15 @@ export default function Navbar() {
 
     return (
         <header className="fixed top-0 w-full z-30">
-            <nav className="border border-border bg-surface/80 backdrop-blur-md shadow-sm">
+            {/* Transparent at the top of the page (the hero grid shows through);
+                background + thick bottom line after scrolling. */}
+            <nav
+                className={`border-b-2 transition-colors duration-300 ${
+                    scrolled
+                        ? "border-rule bg-surface/80 backdrop-blur-md"
+                        : "border-transparent bg-transparent"
+                }`}
+            >
                 <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
                     <Link href="#intro" className="group inline-flex items-center">
                         <span className="font-bold text-xl text-text">Sertan Erdogan</span>

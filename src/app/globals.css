@@ -18,6 +18,8 @@
   --color-text: #111316;
   --color-muted: #5c626b;
   --color-border: #e3e5e8;
+  /* Thick "ink" lines (navbar after scrolling, hero bottom). Stronger than border. */
+  --color-rule: #111316;
 
   --color-primary: #111316;
   --color-primary-fg: #ffffff;
@@ -34,6 +36,8 @@
   --color-text: #e6e8eb;
   --color-muted: #8b919a;
   --color-border: #262a31;
+  /* Softer than text in dark mode, so the lines don't compete with the content */
+  --color-rule: #4a5059;
 
   --color-primary: #f2f4f5;
   --color-primary-fg: #0d0f12;

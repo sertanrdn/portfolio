@@ -12,10 +12,11 @@ export default function Intro() {
         // reducedMotion="user": with "reduce motion" on, Framer Motion skips the
         // movement and only fades.
         <MotionConfig reducedMotion="user">
-            {/* relative + isolate: keeps HeroBackground inside this section and behind its content */}
+            {/* relative + isolate: keeps HeroBackground inside this section and behind its content.
+                The hero starts at the top of the page (behind the navbar); pt-16 = navbar height. */}
             <section
                 id="intro"
-                className="relative isolate scroll-mt-20 min-h-[calc(100vh-4rem)] flex items-center"
+                className="relative isolate min-h-screen pt-16 flex items-center border-b-2 border-rule"
             >
                 <HeroBackground />
                 <div className="max-w-6xl mx-auto px-4 py-12 w-full space-y-10 md:space-y-12">

@@ -88,6 +88,22 @@ body {
   animation: slide-down 0.2s ease-out;
 }
 
+/*
+  Signature detail: hard offset shadow (no blur) in the decoration accent.
+  Classes: shadow-offset-sm, shadow-offset, shadow-offset-lg (work with hover: etc.)
+*/
+@utility shadow-offset-sm {
+  box-shadow: 3px 3px 0 0 var(--color-accent-deco);
+}
+
+@utility shadow-offset {
+  box-shadow: 5px 5px 0 0 var(--color-accent-deco);
+}
+
+@utility shadow-offset-lg {
+  box-shadow: 7px 7px 0 0 var(--color-accent-deco);
+}
+
 /* Hero background (HeroBackground.tsx) */
 /* Fades the grid out towards the edges so it stays subtle. Does not move. */
 .hero-grid-mask {

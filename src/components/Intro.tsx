@@ -8,8 +8,9 @@ import HeroBackground from "./HeroBackground";
 import TypingText from "./TypingText";
 
 export default function Intro() {
+    // relative + isolate: keeps HeroBackground inside this section and behind its content.
     return (
-        <section id="intro" className="scroll-mt-20 min-h-[calc(100vh-4rem)] flex items-center">
+        <section id="intro" className="relative isolate scroll-mt-20 min-h-[calc(100vh-4rem)] flex items-center">
             <HeroBackground />
             <div className="max-w-7xl mx-auto px-4 w-full">
                 {/* Layout wrapper */}

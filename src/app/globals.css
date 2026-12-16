@@ -88,6 +88,45 @@ body {
   animation: slide-down 0.2s ease-out;
 }
 
+/* Hero background (HeroBackground.tsx) */
+/* Fades the grid out towards the edges so it stays subtle. Does not move. */
+.hero-grid-mask {
+  -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
+/* The grid moves with transform (JS). It is one cell (56px) bigger on every
+   side, so the edges are never visible while it moves.
+   56px must match GRID_CELL in HeroBackground.tsx. */
+.hero-grid {
+  position: absolute;
+  inset: -56px;
+  background-image:
+    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  will-change: transform;
+}
+
+.hero-glow {
+  position: absolute;
+  /* Default spot: center x, 40% y. JS moves it from here with transform. */
+  left: 50%;
+  top: 40%;
+  width: 600px;
+  height: 600px;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-accent-deco) 16%, transparent),
+    transparent 65%
+  );
+  /* Short ease so the glow trails the cursor softly */
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
 .intro-cta-button {
   border-color: var(--color-accent);
   color: var(--color-accent);

@@ -50,16 +50,16 @@ export const metadata: Metadata = {
   },
 };
 
-// Runs in the browser before the page is painted, so dark-mode visitors never
-// see a flash of the light theme. Uses the saved choice, otherwise the OS setting.
+// Dark is the default: <html> already has the "dark" class in the server HTML
+// (see below). This script runs before the page is painted and only switches
+// to light if the visitor chose light before (saved in localStorage).
+// The OS setting is ignored on purpose: a first visit is always dark.
 const themeScript = `
 (() => {
   try {
-    let theme = localStorage.getItem("theme");
-    if (theme !== "light" && theme !== "dark") {
-      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (localStorage.getItem("theme") === "light") {
+      document.documentElement.classList.remove("dark");
     }
-    document.documentElement.classList.toggle("dark", theme === "dark");
   } catch {}
 })();
 `;
@@ -76,10 +76,11 @@ export default function RootLayout({
     //
     // The font variables go on <html> (not <body>), because Tailwind's font
     // tokens in globals.css are defined on <html> and must be able to read them.
+    // "dark" is the default theme; the theme script removes it if needed.
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${geistMono.variable}`}
+      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${geistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

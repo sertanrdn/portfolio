@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { ArrowDown, X } from "lucide-react";
+import { introData } from "../data/intro";
 
 interface DrawerMenuProps {
     open: boolean;
@@ -114,6 +115,21 @@ export default function DrawerMenu({ open, onClose, items, activeId }: DrawerMen
                             {item.label}
                         </Link>
                     ))}
+                    {/* CV download (on small phones the navbar has no room for it) */}
+                    <a
+                        href={introData.cvCta.href}
+                        download
+                        aria-label="Download CV"
+                        onClick={onClose}
+                        className="
+                            mt-4 inline-flex items-center gap-2 rounded-md border border-border
+                            bg-secondary px-5 py-2 text-base font-medium text-text shadow-offset-sm
+                            transition-colors hover:text-accent
+                        "
+                    >
+                        {introData.cvCta.label}
+                        <ArrowDown size={16} aria-hidden="true" />
+                    </a>
                 </nav>
             </div>
         </div>

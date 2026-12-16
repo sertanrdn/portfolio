@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
-import { Menu, Moon, Sun } from "lucide-react";
+import { ArrowDown, Menu, Moon, Sun } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import DrawerMenu from "./DrawerMenu";
 import { navItems } from "../data/navigation";
+import { introData } from "../data/intro";
 
 export default function Navbar() {
     // scroll-spy
@@ -99,6 +100,24 @@ export default function Navbar() {
                         ))}
                     </ul>
                     <div className="flex items-center gap-4">
+                        {/* CV download, with the hard offset shadow (lifts on hover).
+                            On small phones it's in the mobile menu instead (no room here). */}
+                        <a
+                            href={introData.cvCta.href}
+                            download
+                            aria-label="Download CV"
+                            className="
+                                hidden sm:inline-flex items-center gap-1.5 rounded-md border border-border
+                                bg-secondary px-3 py-1.5 text-sm font-medium text-text shadow-offset-sm
+                                transition-[translate,box-shadow,color] duration-150
+                                hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-offset hover:text-accent
+                                active:translate-x-0 active:translate-y-0 active:shadow-none
+                                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent
+                            "
+                        >
+                            {introData.cvCta.label}
+                            <ArrowDown size={14} aria-hidden="true" />
+                        </a>
                         {/* Theme toggle */}
                         <button
                             type="button"

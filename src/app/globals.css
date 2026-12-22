@@ -146,13 +146,3 @@ body {
   transition: transform 0.3s ease-out;
   will-change: transform;
 }
-
-.intro-cta-button {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.intro-cta-button:hover {
-  background-color: var(--color-accent);
-  color: var(--color-bg);
-}

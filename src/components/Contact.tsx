@@ -7,7 +7,7 @@ export default function Contact() {
             id="contact"
             className="relative scroll-mt-20 py-10 md:py-20"
         >
-            {/* Same width as the other sections, so the header line matches; the form stays narrow */}
+            {/* Same width as the other sections; the form uses the full width (Name + Email side by side) */}
             <div className="mx-auto max-w-6xl px-6">
                 <SectionHeader
                     number={4}
@@ -15,9 +15,7 @@ export default function Contact() {
                     title="Get In Touch"
                     intro="Have a project in mind or just want to say hi? Feel free to reach out."
                 />
-                <div className="max-w-3xl">
-                    <ContactForm />
-                </div>
+                <ContactForm />
             </div>
         </section>
     );

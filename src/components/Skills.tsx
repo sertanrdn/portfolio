@@ -5,6 +5,7 @@ import { skillIcons } from "../data/skillIcons";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { skillsContainer, skillsCard, skillsPill } from "../lib/motion";
+import SectionHeader from "./SectionHeader";
 
 export default function Skills() {
     const blackIcons = [
@@ -22,14 +23,7 @@ export default function Skills() {
             className="relative scroll-mt-20 py-10 md:py-20"
         >
             <div className="mx-auto max-w-6xl px-6 text-center">
-                {/* Section label */}
-                <p className="mb-3 text-sm font-bold uppercase tracking-widest text-accent">
-                    Skills
-                </p>
-                {/* Section title */}
-                <h2 className="mb-10 text-3xl font-bold tracking-tight md:text-4xl">
-                    Technologies I have worked with
-                </h2>
+                <SectionHeader number={3} label="Skills" title="Technologies I have worked with" />
                 {/* Skills grid */}
                 <motion.div 
                     variants={skillsContainer}

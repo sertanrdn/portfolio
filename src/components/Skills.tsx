@@ -22,7 +22,7 @@ export default function Skills() {
             id="skills"
             className="relative scroll-mt-20 py-10 md:py-20"
         >
-            <div className="mx-auto max-w-6xl px-6 text-center">
+            <div className="mx-auto max-w-6xl px-6">
                 <SectionHeader number={3} label="Skills" title="Technologies I have worked with" />
                 {/* Skills grid */}
                 <motion.div 
@@ -36,11 +36,14 @@ export default function Skills() {
                         <motion.div
                             variants={skillsCard}
                             key={group.category}
-                            className="rounded-2xl border border-border bg-surface p-6 
-                                transition-colors duration-300 hover:border-accent/30 hover:bg-accent/2
+                            // Hard offset shadow on hover; the card "lifts" a little
+                            className="rounded-md border border-border bg-surface p-6
+                                transition-[translate,box-shadow] duration-150
+                                hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-offset
                             "
                         >
-                            <h3 className="mb-4 text-lg font-semibold">
+                            {/* Small mono label, same style as the section headers */}
+                            <h3 className="mb-5 font-mono text-xs font-normal uppercase tracking-[0.2em] text-accent">
                                 {group.category}
                             </h3>
                             <motion.ul
@@ -51,9 +54,8 @@ export default function Skills() {
                                     <motion.li
                                         variants={skillsPill}
                                         key={skill}
-                                        className="group flex items-center gap-2 rounded-full border border-border 
-                                            px-3 py-1 text-sm text-text transition-all duration-200
-                                            hover:-translate-y-0.5 hover:shadow-md hover:shadow-accent/10
+                                        className="flex items-center gap-2 rounded-md border border-border
+                                            bg-secondary px-3 py-1 text-sm text-text
                                         "
                                     >
                                         {skillIcons[skill] && (
@@ -63,9 +65,8 @@ export default function Skills() {
                                                 aria-hidden="true"
                                                 width={16}
                                                 height={16}
-                                                className={`h-4 w-4 shrink-0 object-contain transition-transform duration-200
+                                                className={`h-4 w-4 shrink-0 object-contain
                                                     ${blackIcons.includes(skill) ? 'dark:invert' : ''}
-                                                    group-hover:scale-110
                                                 `}
                                             />
                                         )}

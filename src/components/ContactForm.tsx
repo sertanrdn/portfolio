@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { sendContactEmail } from "../actions/contact";
 
 type FormStatus = "idle" | "loading" | "success" | "error";
@@ -17,6 +18,14 @@ const fieldClass = `
 // Shown when the request never reaches the server (e.g. no internet).
 const NETWORK_ERROR_MESSAGE =
     "We couldn’t send your message. Please check your internet connection and try again in a moment.";
+
+// Fade for the success/error message (in when it appears, out when it leaves).
+const messageFade = {
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
+    exit: { opacity: 0 },
+    transition: { duration: 0.2 },
+};
 
 export default function ContactForm() {
     const [name, setName] = useState("");
@@ -145,18 +154,34 @@ export default function ContactForm() {
                 />
             </div>
 
-            {status === "success" && (
-                <p className="text-sm text-accent" role="status" aria-live="polite">
-                    Message sent successfully!
-                </p>
-            )}
+            {/* AnimatePresence keeps a message on the page until its fade-out
+                has finished; without it, React would remove it at once. */}
+            <AnimatePresence>
+                {status === "success" && (
+                    <motion.p
+                        key="success"
+                        {...messageFade}
+                        className="text-sm text-accent"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Message sent successfully!
+                    </motion.p>
+                )}
 
-            {/* Darker red in light mode, lighter red in dark mode: readable in both */}
-            {status === "error" && (
-                <p className="text-sm text-red-700 dark:text-red-400" role="alert" aria-live="assertive">
-                    {errorMessage}
-                </p>
-            )}
+                {/* Darker red in light mode, lighter red in dark mode: readable in both */}
+                {status === "error" && (
+                    <motion.p
+                        key="error"
+                        {...messageFade}
+                        className="text-sm text-red-700 dark:text-red-400"
+                        role="alert"
+                        aria-live="assertive"
+                    >
+                        {errorMessage}
+                    </motion.p>
+                )}
+            </AnimatePresence>
 
             {/* Main button style (same as "See the work"): hard offset shadow, lifts on hover */}
             <div className="pt-2">

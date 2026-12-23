@@ -69,7 +69,7 @@ export default function DrawerMenu({ open, onClose, items, activeId }: DrawerMen
             {/* Backdrop */}
             <div 
                 className={`absolute inset-0 bg-bg/60 backdrop-blur-sm
-                    transition-opacity duration-800
+                    transition-opacity duration-500
                     ${open ? "opacity-100" : "opacity-0"}
                 `}
                 onClick={onClose}
@@ -82,7 +82,7 @@ export default function DrawerMenu({ open, onClose, items, activeId }: DrawerMen
                 aria-modal="true"
                 aria-label="Mobile navigation menu"
                 className={`relative h-full flex flex-col transform 
-                    transition-all duration-800 ease-[cubic-bezier(.22,1,.36,1)]
+                    transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]
                     ${open ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-0"}
                 `}
             >

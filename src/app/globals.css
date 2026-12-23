@@ -70,6 +70,25 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+  "Reduce motion" (an OS / browser setting): no smooth scrolling, and CSS
+  animations and transitions become almost instant (e.g. the mobile menu).
+  Framer Motion animations are handled by MotionProvider.tsx.
+*/
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-text);

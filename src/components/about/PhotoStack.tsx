@@ -19,7 +19,7 @@ type PhotoStackProps = {
 // - 1 photo: just the card.
 // - 2+ photos: the stack fans out a little on hover/focus; click, tap,
 //   Enter or Space brings the next photo to the front.
-// With "reduce motion" (MotionConfig in About), cards change without flying.
+// With "reduce motion" (MotionProvider in layout.tsx), cards change without flying.
 export default function PhotoStack({ photos }: PhotoStackProps) {
     const [current, setCurrent] = useState(0);
     const [fanned, setFanned] = useState(false);

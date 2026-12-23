@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import MotionProvider from "../components/MotionProvider";
 
 // next/font downloads the fonts at build time and serves them from our own
 // domain (no request to Google), and prevents layout shift while they load.
@@ -89,7 +90,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="antialiased bg-bg text-text transition-colors duration-300"
       >
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

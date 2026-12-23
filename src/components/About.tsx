@@ -1,6 +1,7 @@
 import SectionHeader from "./SectionHeader";
 import PhotoStack from "./about/PhotoStack";
 import { aboutPhotos } from "../data/aboutPhotos";
+import Reveal from "./Reveal";
 
 export default function About() {
     return (
@@ -9,8 +10,11 @@ export default function About() {
                 <SectionHeader number={1} label="About" title="About Me" />
                 {/* Photo stack on the left, text on the right (stacked on mobile) */}
                 <div className="grid items-start gap-12 md:grid-cols-[20rem_1fr] md:gap-16">
-                    <PhotoStack photos={aboutPhotos} />
-                    <div className="max-w-prose space-y-6 text-base leading-relaxed text-muted md:text-lg">
+                    {/* Scroll reveal: photo first, then the text a moment later */}
+                    <Reveal>
+                        <PhotoStack photos={aboutPhotos} />
+                    </Reveal>
+                    <Reveal delay={0.1} className="max-w-prose space-y-6 text-base leading-relaxed text-muted md:text-lg">
                         <p>
                             I studied Biomedical Engineering, and before I wrote code, I spent
                             five years teaching doctors and nurses how to use ophthalmic
@@ -37,7 +41,7 @@ export default function About() {
                             lost in maps of places I haven’t visited (or that don’t exist). I’m
                             also learning Dutch.
                         </p>
-                    </div>
+                    </Reveal>
                 </div>
             </div>
         </section>

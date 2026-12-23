@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { navItems } from "../data/navigation";
 import { socialLinks } from "../data/socialLinks";
+import Reveal from "./Reveal";
 
 // Small mono label above each link list (same style as the Skills cards).
 const columnLabel = "mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent";
@@ -11,7 +12,8 @@ export default function Footer() {
     return (
         // Thick top line: the same "rule" line as the hero bottom and the navbar
         <footer className="relative border-t-2 border-rule">
-            <div className="mx-auto max-w-6xl px-6 py-14">
+            {/* The footer content fades in as one block; the top line stays still */}
+            <Reveal className="mx-auto max-w-6xl px-6 py-14">
                 <div className="grid gap-10 md:grid-cols-3">
                     <div>
                         <p className="font-heading text-lg font-bold text-text">
@@ -75,7 +77,7 @@ export default function Footer() {
                 <div className="mt-14 border-t border-border pt-6 font-mono text-xs text-muted">
                     © {new Date().getFullYear()} Sertan Erdogan. All rights reserved.
                 </div>
-            </div>
+            </Reveal>
         </footer>
     );
 }

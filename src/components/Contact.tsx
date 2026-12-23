@@ -1,5 +1,6 @@
 import ContactForm from "./ContactForm";
 import SectionHeader from "./SectionHeader";
+import Reveal from "./Reveal";
 
 export default function Contact() {
     return (
@@ -15,7 +16,9 @@ export default function Contact() {
                     title="Get In Touch"
                     intro="Have a project in mind or just want to say hi? Feel free to reach out."
                 />
-                <ContactForm />
+                <Reveal>
+                    <ContactForm />
+                </Reveal>
             </div>
         </section>
     );

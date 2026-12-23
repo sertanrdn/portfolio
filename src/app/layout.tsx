@@ -30,9 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://sertanerdogan.me"),
   title: siteTitle,
   description: siteDescription,
-  icons: {
-    icon: "/favicon.png",
-  },
+  // Favicon: app/icon.svg and app/apple-icon.tsx (Next.js adds them automatically).
   // Link preview on LinkedIn, Slack, WhatsApp, etc.
   // The image comes from app/opengraph-image.tsx (Next.js adds it automatically).
   openGraph: {

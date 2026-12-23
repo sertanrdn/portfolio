@@ -1,23 +1,20 @@
+import SectionHeader from "./SectionHeader";
+import PhotoStack from "./about/PhotoStack";
+import { aboutPhotos } from "../data/aboutPhotos";
+import Reveal from "./Reveal";
+
 export default function About() {
     return (
         <section id="about" className="relative scroll-mt-20 py-10 md:py-20">
             <div className="mx-auto max-w-6xl px-6">
-                {/* Section label */}
-                <p className="mb-4 text-sm font-bold tracking-widest text-accent text-center">
-                    ABOUT
-                </p>
-                <h2 className="mb-8 text-3xl font-bold md:text-4xl text-center">
-                    About Me
-                </h2>
-                <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-                    {/* Column 1 */}
-                    <div 
-                        className="
-                            space-y-6 max-w-prose text-base leading-relaxed
-                            text-muted md:text-lg md:border-l-2 
-                            md:border-accent/30 md:pl-6
-                        "
-                    >
+                <SectionHeader number={1} label="About" title="About Me" />
+                {/* Photo stack on the left, text on the right (stacked on mobile) */}
+                <div className="grid items-start gap-12 md:grid-cols-[20rem_1fr] md:gap-16">
+                    {/* Scroll reveal: photo first, then the text a moment later */}
+                    <Reveal>
+                        <PhotoStack photos={aboutPhotos} />
+                    </Reveal>
+                    <Reveal delay={0.1} className="max-w-prose space-y-6 text-base leading-relaxed text-muted md:text-lg">
                         <p>
                             I studied Biomedical Engineering, and before I wrote code, I spent
                             five years teaching doctors and nurses how to use ophthalmic
@@ -31,9 +28,6 @@ export default function About() {
                             where I learned full-stack development by building things, from weekly
                             projects to a team graduation project.
                         </p>
-                    </div>
-                    {/* Column 2 */}
-                    <div className="space-y-6 max-w-prose text-base leading-relaxed text-muted md:text-lg">
                         <p>
                             Since then, I’ve kept building as a volunteer developer at Viable
                             Community, where I worked with a team on a real product. I also
@@ -47,22 +41,7 @@ export default function About() {
                             lost in maps of places I haven’t visited (or that don’t exist). I’m
                             also learning Dutch.
                         </p>
-                        <div className="pt-4 flex justify-center md:justify-start">
-                            <a
-                                href="/cv/Sertan_Erdogan_CV.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="
-                                    intro-cta-button inline-flex items-center 
-                                    justify-center rounded-lg border
-                                    px-6 py-3 text-sm font-medium
-                                    transition hover:shadow-sm
-                                "
-                            >
-                                View CV
-                            </a>
-                        </div>
-                    </div>
+                    </Reveal>
                 </div>
             </div>
         </section>

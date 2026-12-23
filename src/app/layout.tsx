@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import MotionProvider from "../components/MotionProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// next/font downloads the fonts at build time and serves them from our own
+// domain (no request to Google), and prevents layout shift while they load.
+// The CSS variables are connected to Tailwind classes in globals.css.
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -21,9 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://sertanerdogan.me"),
   title: siteTitle,
   description: siteDescription,
-  icons: {
-    icon: "/favicon.png",
-  },
+  // Favicon: app/icon.svg and app/apple-icon.tsx (Next.js adds them automatically).
   // Link preview on LinkedIn, Slack, WhatsApp, etc.
   // The image comes from app/opengraph-image.tsx (Next.js adds it automatically).
   openGraph: {
@@ -42,16 +49,16 @@ export const metadata: Metadata = {
   },
 };
 
-// Runs in the browser before the page is painted, so dark-mode visitors never
-// see a flash of the light theme. Uses the saved choice, otherwise the OS setting.
+// Dark is the default: <html> already has the "dark" class in the server HTML
+// (see below). This script runs before the page is painted and only switches
+// to light if the visitor chose light before (saved in localStorage).
+// The OS setting is ignored on purpose: a first visit is always dark.
 const themeScript = `
 (() => {
   try {
-    let theme = localStorage.getItem("theme");
-    if (theme !== "light" && theme !== "dark") {
-      theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (localStorage.getItem("theme") === "light") {
+      document.documentElement.classList.remove("dark");
     }
-    document.documentElement.classList.toggle("dark", theme === "dark");
   } catch {}
 })();
 `;
@@ -65,15 +72,23 @@ export default function RootLayout({
     // suppressHydrationWarning: the theme script changes <html>'s class, and
     // browser extensions (e.g. Grammarly) add attributes to <body>. It only
     // ignores attribute differences on these two tags, not on their children.
-    <html lang="en" suppressHydrationWarning>
+    //
+    // The font variables go on <html> (not <body>), because Tailwind's font
+    // tokens in globals.css are defined on <html> and must be able to read them.
+    // "dark" is the default theme; the theme script removes it if needed.
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${geistMono.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-bg text-text transition-colors duration-300`}
+        className="antialiased bg-bg text-text transition-colors duration-300"
       >
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

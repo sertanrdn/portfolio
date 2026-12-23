@@ -2,18 +2,17 @@ import { ImageResponse } from "next/og";
 
 // Link preview image (shown on LinkedIn, Slack, etc.).
 // Next.js turns this component into a 1200x630 PNG at build time.
-// After the redesign, update the colors below to match the new theme.
 
 export const alt = "Sertan Erdogan, Full-Stack Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Same values as the dark theme in globals.css.
+// Same values as the dark theme in globals.css (dark is the default theme).
 const colors = {
-  bg: "#060c1f",
-  text: "#e5e7eb",
-  muted: "#8b9bb3",
-  accent: "#818cf8",
+  bg: "#0d0f12",
+  text: "#e6e8eb",
+  muted: "#8b919a",
+  accent: "#2dd4bf",
 };
 
 export default function OpengraphImage() {

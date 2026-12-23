@@ -1,7 +1,13 @@
 export type Project = {
     id: string;
     title: string;
-    description: string;
+    // Short label shown in the header, e.g. "2025 · Volunteer · Team"
+    year: string;
+    type: string;
+    // Case file texts
+    problem: string;
+    myPart: string;
+    result: string;
     image: string;
     tech: string[];
     liveUrl: string;
@@ -13,7 +19,11 @@ export const projectsData: Project[] = [
     {
         id: "viable-volunteer-dashboard",
         title: "Viable Volunteer Dashboard",
-        description: "Volunteer project for a non-profit that preserves and regenerates nature. I built the Resources page (permissions, debounced search, filtering, pagination), a search bar and a notification system, matching the UX/UI team's Figma designs.",
+        year: "2025–26",
+        type: "Volunteer · Team",
+        problem: "Volunteers couldn't easily find the tools, resources and other teams' projects within the NGO.",
+        myPart: "Built the Resources page (permissions, debounced search, filtering, pagination), a search bar and a notification system.",
+        result: "Matched the UX/UI team's Figma designs and merged my work through pull request reviews. Live on the dashboard.",
         image: "/projects/viable-dashboard.png",
         tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Drizzle", "PostgreSQL", "Cypress"],
         liveUrl: "https://dashboard.viable.community/dashboard",
@@ -22,7 +32,11 @@ export const projectsData: Project[] = [
     {
         id: "elva-travel-planner",
         title: "ELVA Trip Planner",
-        description: "HYF graduation project. Travellers build trips from days and activities with photos, ratings and prices, and copy other travellers' trips to customise them. I built sign-up with email verification and password reset, trip creation and bookmarks.",
+        year: "2025",
+        type: "HYF graduation · Team",
+        problem: "Travellers want one place to keep their trip memories and share them as recommendations.",
+        myPart: "Built sign-up with email verification and password reset (emails via Google OAuth2), trip creation and bookmarks.",
+        result: "Built and deployed as a team, then presented as our graduation project to complete the program.",
         image: "/projects/elva.png",
         tech: ["React", "Tailwind CSS", "MongoDB", "Node.js", "Express.js", "Zod"],
         liveUrl: "https://elva-trip-planner.onrender.com/",
@@ -32,7 +46,11 @@ export const projectsData: Project[] = [
     {
         id: "developer-portfolio-analyzer",
         title: "Developer Portfolio Analyzer",
-        description: "Personal project to apply my Python skills to a real API. It analyzes public GitHub profiles: repositories, languages, project activity and how well projects are documented. Handles pagination, rate limits and errors, with 44 mocked pytest tests.",
+        year: "2026",
+        type: "Personal · Solo",
+        problem: "After my Python courses, I wanted to apply what I'd learned to a real API.",
+        myPart: "Built the whole codebase with help from AI tools: fetching data from the GitHub API with Python and analyzing repositories, languages, project activity and documentation in a dashboard.",
+        result: "Deployed publicly on Streamlit and tested with 44 mocked pytest tests.",
         image: "/projects/portfolio-analyzer.png",
         tech: ["Python", "Streamlit", "GitHub REST API", "pytest"],
         liveUrl: "https://developer-portfolio-analyzer.streamlit.app/",

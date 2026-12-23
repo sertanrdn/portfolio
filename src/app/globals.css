@@ -127,6 +127,40 @@ body {
   box-shadow: 7px 7px 0 0 var(--color-accent-deco);
 }
 
+/*
+  Hero reveal (EyeChart.tsx, Intro.tsx): fade in + slide up 20px, line by line.
+  Plain CSS instead of Framer Motion, so it starts at the first paint and does
+  not wait for JavaScript (better LCP, no empty hero on slow phones).
+  "both" keeps each line hidden during its delay. Set the delay with a
+  Tailwind class, e.g. [animation-delay:150ms].
+*/
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Separate properties, not the "animation" shorthand: the shorthand would
+   reset animation-delay and override the Tailwind delay class. */
+.hero-rise {
+  animation-name: hero-rise;
+  animation-duration: 0.4s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+/* With "reduce motion": no animation, the text is visible right away. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+  }
+}
+
 /* Hero background (HeroBackground.tsx) */
 /* Fades the grid out towards the edges so it stays subtle. Does not move. */
 .hero-grid-mask {

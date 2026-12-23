@@ -1,7 +1,3 @@
-'use client'
-
-import { motion } from "framer-motion";
-import { fadeUp } from "../lib/motion";
 import HeroBackground from "./HeroBackground";
 import EyeChart from "./hero/EyeChart";
 import HeroActions from "./hero/HeroActions";
@@ -18,10 +14,10 @@ export default function Intro() {
             <HeroBackground />
             <div className="max-w-6xl mx-auto px-4 py-12 w-full space-y-10 md:space-y-12">
                 <EyeChart />
-                {/* Appears after the last chart line */}
-                <motion.div variants={fadeUp(0.7)} initial="hidden" animate="visible">
+                {/* Appears after the last chart line (CSS reveal, see globals.css) */}
+                <div className="hero-rise [animation-delay:700ms]">
                     <HeroActions />
-                </motion.div>
+                </div>
             </div>
         </section>
     );
